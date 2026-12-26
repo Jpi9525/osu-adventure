@@ -1,107 +1,113 @@
-# La Mascara de la Mala Suerte
+# Osu Adventure: The Mask of Bad Luck
 
-Proyecto final de Graficacion por Computadora. Videojuego 3D en C con raylib.
+3D rhythm game written in C with raylib. Final project for a Computer Graphics course.
 
-Un heroe hechizado por un brujo lleva una mascara que no se puede quitar y que
-le trae mala suerte. Para romper el hechizo cruza la entrada del castillo, el
-interior y la torre, vence a un enemigo en cada nivel con combates de ritmo
-(al estilo osu) y al final enfrenta al brujo.
+![Rhythm battle against the sorcerer](doc/capturas/combate.jpg)
 
-## Estructura del repositorio
+A sorcerer curses a hero with a mask that cannot be removed and brings him bad luck. To break the spell, the hero crosses the castle, defeats an enemy on each level in rhythm battles and finally faces the sorcerer. The in-game text is in Spanish.
 
-| Carpeta     | Contenido                                   |
-| ----------- | ------------------------------------------- |
-| `src/`      | Codigo fuente (.c, .h)                      |
-| `assets/`   | Fuentes, musica, niveles y partituras (las texturas se generan con codigo en `luz.c` y `rostro.c`) |
-| `doc/`      | Documento final en PDF, diagramas de la arquitectura y bitacora |
-| `build/`    | Scripts de compilacion y raylib para Windows (`build/raylib`) |
-| `tools/`    | `generar_canciones.py`: genera la musica y las partituras |
-| `ejemplo_partida.json` | Ejemplo del JSON que exporta el juego al terminar una partida |
+| 3D castle | Cutscene | Free mode |
+| --- | --- | --- |
+| ![Castle interior](doc/capturas/castillo.jpg) | ![Comic-style cutscene](doc/capturas/cinematica.jpg) | ![Free mode](doc/capturas/modo_libre.jpg) |
 
-## Dependencias
+## Highlights
 
-- Un compilador de C (gcc; en Windows, MinGW)
-- [raylib 6](https://www.raylib.com/): en Windows ya viene en `build/raylib`, no hay que instalar nada.
-  En macOS o Linux se instala aparte (por ejemplo `brew install raylib`)
-- Opcional: Python 3 y la rama `bda` para jugar con cuenta
+- **Graphics:** Blinn-Phong lighting with sun and torches, procedural textures and a knight animated with hierarchical transformations
+- **Data structures:** a state stack for screens, a linked list for levels and a graph for the faces
+- **Gameplay:** a story mode with cutscenes and a free mode that loads community maps
+- **Companion web app:** the [`bda`](https://github.com/Jpi9525/Osu_adventure/tree/bda) branch adds accounts, roles and rankings with Python, Streamlit and MongoDB
 
-## Clonar
+The [final report](doc/DoctoFinalGC_JPSG.pdf) (in Spanish) explains the design in full.
+
+## Requirements
+
+- A C compiler (gcc; MinGW on Windows)
+- [raylib 6](https://www.raylib.com/): included for Windows in `build/raylib`. On macOS or Linux, install it separately, for example with `brew install raylib`
+- Optional: Python 3 and the `bda` branch, to play with an account
+
+## Build and run
 
 ```
 git clone -b graficacion https://github.com/Jpi9525/Osu_adventure.git
 cd Osu_adventure
 ```
 
-## Compilar y ejecutar
-
-**Windows** (con gcc de MinGW en el PATH):
+**Windows** (with MinGW gcc in the PATH):
 
 ```
 build\build.bat
 ```
 
-**macOS / Linux** (con raylib instalado, por ejemplo `brew install raylib`):
+**macOS / Linux** (with raylib installed):
 
 ```
 sh build/build.sh
 ```
 
-## Archivos del codigo
+## Controls
 
-| Archivo | Que hace |
+| Key | Action |
 | --- | --- |
-| `main.c` | Abre la ventana, carga todo y corre el ciclo: cada frame actualiza y dibuja el estado que esta arriba de la pila |
-| `juego.h` | Lo que comparten los archivos: constantes, estructuras, variables compartidas (`extern`) y las funciones de cada uno |
-| `pila_estados.c` | La pila de estados (menu, mapa, combate, pausa...) |
-| `exploracion.c` | El mapa: el heroe caminando, choques, objetos, el castillo en 3D y el HUD |
-| `combate.c` | El combate de la historia: musica, espadazo, ataques del enemigo, retratos, ganar y perder |
-| `ritmo.c` | Notas, calificar (perfecto, bien, fallo), puntaje y precision. Lo usan el combate y el modo libre |
-| `pantallas.c` | Tutorial, resultado, pausa, menu y la pantalla del nombre (cuenta o invitado) |
-| `libre.c` | Modo libre: la lista de canciones, la cancion en toda la pantalla y su resultado |
-| `cinematica.c` | Las cinematicas tipo comic (render a textura) |
-| `nivel.c` | Lee los niveles de `.txt` en una lista ligada |
-| `partitura.c` | Lee las partituras de `.txt` en un arreglo de notas |
-| `luz.c` | Iluminacion (sol, antorchas, Blinn-Phong) y piezas con luz |
-| `caballero.c` | El caballero jerarquico del mapa |
-| `rostro.c` | Las caras como grafo (mascara del heroe y cara del brujo) |
-| `partida.c` | El JSON de cada partida |
-| `cuenta.c` | Entrar con cuenta y subir la partida con el puente de Python |
-| `texto.c` | Las fuentes Cinzel y MedievalSharp |
+| Arrows or W/S, Enter, click | Move and select in menus |
+| W A S D | Move the hero on the map |
+| P | Pause and resume (map, battle and cutscene) |
+| R | Restart the cutscene |
+| Esc | Leave the cutscene or return to the menu |
+| M (while paused) | Return to the main menu |
+| Click, Z or X | Hit the notes in battles and free mode |
+| Enter / Backspace / S | Tutorial: next / previous / skip |
+| F5 (free mode) | Reload the `canciones/` folder |
 
-## Jugar con tu cuenta
+## Repository structure
 
-Si dejas la contrasena vacia juegas como invitado y la partida solo se guarda en `partidas/`.
-Para entrar con tu cuenta (la de la pagina de la rama `bda`), el juego usa el puente `scripts/puente.py` de esa rama:
+| Folder | Contents |
+| --- | --- |
+| `src/` | Source code (.c, .h) |
+| `assets/` | Fonts, music, levels and rhythm charts |
+| `doc/` | Final report, screenshots, architecture diagrams and work log |
+| `build/` | Build scripts and raylib for Windows |
+| `tools/` | `generar_canciones.py`: generates the music and charts |
+| `ejemplo_partida.json` | Example of the JSON file the game exports after a match |
 
-1. Copia `puente.ejemplo.txt` como `puente.txt` y pon la ruta de tu carpeta de la rama `bda`.
-2. MongoDB tiene que estar prendido.
-3. Al terminar la partida, el puente la sube a tu cuenta. Si no se puede, el JSON se queda en `partidas/` y lo subes despues desde la pagina.
+## Source files
 
-## Modo libre
+| File | Purpose |
+| --- | --- |
+| `main.c` | Opens the window, loads everything and runs the main loop, updating and drawing the state on top of the stack |
+| `juego.h` | Shared constants, structures, variables and functions |
+| `pila_estados.c` | State stack (menu, map, battle, pause...) |
+| `exploracion.c` | Map: hero movement, collisions, objects, the 3D castle and the HUD |
+| `combate.c` | Story battles: music, sword attack, enemy attacks, portraits, winning and losing |
+| `ritmo.c` | Notes, hit rating, score and accuracy, shared by battles and free mode |
+| `pantallas.c` | Tutorial, results, pause, menu and name screen (account or guest) |
+| `libre.c` | Free mode: song list, full-screen play and results |
+| `cinematica.c` | Comic-style cutscenes (render to texture) |
+| `nivel.c` | Reads levels from `.txt` into a linked list |
+| `partitura.c` | Reads charts from `.txt` into an array of notes |
+| `luz.c` | Lighting (sun, torches, Blinn-Phong) and lit objects |
+| `caballero.c` | The hierarchical knight on the map |
+| `rostro.c` | Faces as graphs (the hero's mask and the sorcerer's face) |
+| `partida.c` | JSON file for each match |
+| `cuenta.c` | Account login and match upload through the Python bridge |
+| `texto.c` | Cinzel and MedievalSharp fonts |
 
-Un osu con los mapas que suben los creadores en la pagina (rama `bda`):
+## Playing with an account
 
-1. En la pagina: Mapas -> Preparar descarga -> Descargar .zip.
-2. Descomprime el zip dentro de la carpeta `canciones/` del juego (el zip ya trae su carpeta con `mapa.txt` y `cancion.ogg`).
-3. En el juego: Modo libre, tu usuario, eliges la cancion con las flechas y Enter. Si la carpeta cambia, F5 la vuelve a leer.
+Leave the password empty to play as a guest. Guest matches are saved only in `partidas/`. To sign in with an account from the web app, the game uses the `scripts/puente.py` bridge from the `bda` branch:
 
-Clic, Z o X sobre cada nota cuando el anillo llega al borde. Fallar quita vida; con cuenta, la partida se sube al ranking del mapa.
+1. Copy `puente.ejemplo.txt` as `puente.txt` and set the path to your `bda` folder.
+2. Make sure MongoDB is running.
+3. When a match ends, the bridge uploads it to your account. If that fails, the JSON file stays in `partidas/` and you can upload it later from the web app.
 
-## Controles
+## Free mode
 
-| Tecla | Accion |
-| ----- | ------ |
-| Flechas o W/S, Enter, clic | Moverse y elegir en los menus |
-| W A S D | Mover al heroe en el mapa |
-| P | Pausar y reanudar (mapa, combate y cinematica) |
-| R | Reiniciar la cinematica |
-| Esc | Salir de la cinematica o regresar al menu |
-| M (en pausa) | Volver al menu principal |
-| Clic, Z o X | Picar las notas en el combate y en el modo libre |
-| Enter / Backspace / S | Tutorial: siguiente / anterior / saltar |
-| F5 (modo libre) | Volver a leer la carpeta `canciones/` |
+1. In the web app, go to Mapas → Preparar descarga → Descargar .zip.
+2. Unzip the file inside the game's `canciones/` folder. The zip already includes its own folder with `mapa.txt` and `cancion.ogg`.
+3. In the game, open free mode, choose a song with the arrows and press Enter.
 
-## Creditos
+Click or press Z or X on each note when the ring reaches its edge. Missed notes cost health. With an account, the match is uploaded to the map's ranking.
 
-- Fuentes: [Cinzel](https://fonts.google.com/specimen/Cinzel) (titulos) y [MedievalSharp](https://fonts.google.com/specimen/MedievalSharp) (texto), con licencia SIL Open Font License. Sus licencias estan en `assets/fuentes/`.
-- Musica: generada con `tools/generar_canciones.py` a partir de melodias de dominio publico (Beethoven, Grieg y Bach).
+## Credits
+
+- **Fonts:** [Cinzel](https://fonts.google.com/specimen/Cinzel) (titles) and [MedievalSharp](https://fonts.google.com/specimen/MedievalSharp) (text), under the SIL Open Font License. The licenses are in `assets/fuentes/`.
+- **Music:** generated with `tools/generar_canciones.py` from public-domain melodies by Beethoven, Grieg and Bach.
