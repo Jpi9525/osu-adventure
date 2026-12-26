@@ -15,7 +15,7 @@ A sorcerer curses a hero with a mask that cannot be removed and brings him bad l
 - **Graphics:** Blinn-Phong lighting with sun and torches, procedural textures and a knight animated with hierarchical transformations
 - **Data structures:** a state stack for screens, a linked list for levels and a graph for the faces
 - **Gameplay:** a story mode with cutscenes and a free mode that loads community maps
-- **Companion web app:** the [`bda`](https://github.com/Jpi9525/Osu_adventure/tree/bda) branch adds accounts, roles and rankings with Python, Streamlit and MongoDB
+- **Companion web app:** the [`bda`](https://github.com/Jpi9525/osu-adventure/tree/bda) branch adds accounts, roles and rankings with Python, Streamlit and MongoDB
 
 The [final report](doc/DoctoFinalGC_JPSG.pdf) (in Spanish) explains the design in full.
 
@@ -28,8 +28,8 @@ The [final report](doc/DoctoFinalGC_JPSG.pdf) (in Spanish) explains the design i
 ## Build and run
 
 ```
-git clone -b graficacion https://github.com/Jpi9525/Osu_adventure.git
-cd Osu_adventure
+git clone -b graficacion https://github.com/Jpi9525/osu-adventure.git
+cd osu-adventure
 ```
 
 **Windows** (with MinGW gcc in the PATH):
